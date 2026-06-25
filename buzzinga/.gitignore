@@ -1,0 +1,13 @@
+node_modules/
+dist/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+server/uploads/images/*
+server/uploads/videos/*
+server/uploads/audio/*
+!server/uploads/images/.gitkeep
+!server/uploads/videos/.gitkeep
+!server/uploads/audio/.gitkeep
+.env

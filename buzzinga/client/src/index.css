@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  background: #0a0a2e;
+  color: white;
+  overflow-x: hidden;
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-6 py-3 bg-jeopardy-gold text-jeopardy-darkBlue font-bold rounded-lg
+           hover:bg-yellow-400 transition-all duration-200 shadow-lg
+           active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply px-6 py-3 bg-jeopardy-blue text-white font-bold rounded-lg
+           hover:bg-blue-700 transition-all duration-200 border-2 border-jeopardy-gold
+           active:scale-95;
+  }
+  .btn-danger {
+    @apply px-6 py-3 bg-red-600 text-white font-bold rounded-lg
+           hover:bg-red-700 transition-all duration-200
+           active:scale-95;
+  }
+  .card {
+    @apply bg-jeopardy-purple/80 backdrop-blur-sm border border-jeopardy-gold/30
+           rounded-xl p-6 shadow-xl;
+  }
+  .input-field {
+    @apply w-full px-4 py-3 bg-jeopardy-darkBlue/50 border border-jeopardy-gold/40
+           rounded-lg text-white placeholder-gray-400 focus:outline-none
+           focus:border-jeopardy-gold focus:ring-1 focus:ring-jeopardy-gold;
+  }
+  .jeopardy-cell {
+    @apply bg-jeopardy-blue text-jeopardy-gold font-bold text-center
+           cursor-pointer hover:brightness-125 transition-all duration-200
+           flex items-center justify-center rounded shadow-lg
+           border-2 border-jeopardy-gold/20;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #1a0a3e;
+}
+::-webkit-scrollbar-thumb {
+  background: #FFD700;
+  border-radius: 4px;
+}
