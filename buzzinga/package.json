@@ -1,0 +1,17 @@
+{
+  "name": "buzzinga",
+  "version": "1.0.0",
+  "description": "Jeopardy-style game app with real-time buzzing",
+  "scripts": {
+    "install:all": "cd server && npm install && cd ../client && npm install",
+    "dev:server": "cd server && npm run dev",
+    "dev:client": "cd client && npm run dev",
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "build:client": "cd client && npm run build",
+    "setup": "npm install && npm run install:all",
+    "start": "npm run dev"
+  },
+  "dependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
