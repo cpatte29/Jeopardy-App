@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { io, Socket } from 'socket.io-client';
-import { GameState, BuzzEntry, Player, Team } from '../types';
+import { GameState, Player, Team } from '../types';
 
 export function useSocket(sessionId?: string) {
   const socketRef = useRef<Socket | null>(null);
@@ -8,6 +8,7 @@ export function useSocket(sessionId?: string) {
   const [gameState, setGameState] = useState<GameState | null>(null);
   const [players, setPlayers] = useState<Player[]>([]);
   const [teams, setTeams] = useState<Team[]>([]);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     const socket = io(window.location.origin, {
@@ -15,10 +16,16 @@ export function useSocket(sessionId?: string) {
     });
     socketRef.current = socket;
 
-    socket.on('connect', () => setConnected(true));
+    socket.on('connect', () => {
+      setConnected(true);
+      setReady(true);
+      if (sessionId) {
+        socket.emit('session:join', sessionId);
+      }
+    });
     socket.on('disconnect', () => setConnected(false));
 
-    if (sessionId) {
+    if (sessionId && socket.connected) {
       socket.emit('session:join', sessionId);
     }
 
@@ -42,8 +49,21 @@ export function useSocket(sessionId?: string) {
   }, []);
 
   const on = useCallback((event: string, handler: (...args: any[]) => void) => {
-    socketRef.current?.on(event, handler);
-    return () => { socketRef.current?.off(event, handler); };
+    const socket = socketRef.current;
+    if (!socket) {
+      const interval = setInterval(() => {
+        if (socketRef.current) {
+          clearInterval(interval);
+          socketRef.current.on(event, handler);
+        }
+      }, 50);
+      return () => {
+        clearInterval(interval);
+        socketRef.current?.off(event, handler);
+      };
+    }
+    socket.on(event, handler);
+    return () => { socket.off(event, handler); };
   }, []);
 
   return { socket: socketRef.current, connected, gameState, players, teams, emit, on, setPlayers, setTeams };
