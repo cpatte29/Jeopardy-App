@@ -249,20 +249,21 @@ export default function HostGame() {
                 <motion.div
                   initial={{ scale: 0.8, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
-                  className="card text-center mb-4"
+                  className="card text-center mb-4 border-2 border-jeopardy-gold"
                 >
-                  <div className="text-2xl font-bold text-jeopardy-gold mb-3">
-                    {currentBuzzer.playerName} buzzed!
-                    {currentBuzzer.teamName && (
-                      <span className="text-lg text-gray-400 ml-2">({currentBuzzer.teamName})</span>
-                    )}
+                  <div className="text-lg text-gray-400 mb-1">BUZZED FIRST</div>
+                  <div className="text-4xl font-bold text-jeopardy-gold mb-1">
+                    {currentBuzzer.playerName}
                   </div>
-                  <div className="flex gap-3 justify-center">
-                    <button onClick={markCorrect} className="btn-primary bg-green-600 hover:bg-green-500">
-                      Correct (+${gameState.dailyDoubleWager ?? gameState.currentClue?.value})
+                  {currentBuzzer.teamName && (
+                    <div className="text-xl text-gray-300 mb-4">Team: {currentBuzzer.teamName}</div>
+                  )}
+                  <div className="flex gap-4 justify-center mt-4">
+                    <button onClick={markCorrect} className="px-8 py-4 bg-green-600 hover:bg-green-500 text-white text-xl font-bold rounded-xl shadow-lg active:scale-95 transition-all">
+                      ✓ Correct (+${gameState.dailyDoubleWager ?? gameState.currentClue?.value})
                     </button>
-                    <button onClick={markIncorrect} className="btn-danger">
-                      Incorrect (-${gameState.dailyDoubleWager ?? gameState.currentClue?.value})
+                    <button onClick={markIncorrect} className="px-8 py-4 bg-red-600 hover:bg-red-500 text-white text-xl font-bold rounded-xl shadow-lg active:scale-95 transition-all">
+                      ✗ Wrong (-${gameState.dailyDoubleWager ?? gameState.currentClue?.value})
                     </button>
                   </div>
                 </motion.div>
